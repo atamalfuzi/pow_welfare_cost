@@ -1,7 +1,7 @@
 """Chiu & Koeppl's Proof-of-Work payment model, calibrated from one settings block.
 
-A Python re-implementation of the method in Chiu & Koeppl, "The Economics of
-Cryptocurrencies: Bitcoin and Beyond" (Canadian Journal of Economics, 2022). Their
+A Python re-implementation of the method in Chiu & Koeppl, "The economics of
+cryptocurrency: Bitcoin and beyond" (Canadian Journal of Economics, 2022). Their
 replication package is at https://doi.org/10.5683/SP3/3WEFMJ and is not copied here.
 
 A day is one period with S blocks. A buyer with taste e picks a payment z and a confirmation

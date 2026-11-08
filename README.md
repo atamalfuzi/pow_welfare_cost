@@ -117,7 +117,7 @@ Run `data.py` to rebuild `results/inputs.csv` and compare it with `settings.py`.
 
 ## Sources
 
-The model is from Chiu & Koeppl, "The Economics of Cryptocurrencies: Bitcoin and Beyond", *Canadian Journal of Economics* (2022), [doi:10.1111/caje.12625](https://doi.org/10.1111/caje.12625). Their replication package is at [doi:10.5683/SP3/3WEFMJ](https://doi.org/10.5683/SP3/3WEFMJ). `model.py` is my own Python implementation of the method, and their code is not included here.
+The model is from Chiu & Koeppl, "The economics of cryptocurrency: Bitcoin and beyond", *Canadian Journal of Economics* (2022), [doi:10.1111/caje.12625](https://doi.org/10.1111/caje.12625). Their replication package is at [doi:10.5683/SP3/3WEFMJ](https://doi.org/10.5683/SP3/3WEFMJ). `model.py` is my own Python implementation of the method, and their code is not included here.
 
 ## Run it
 
