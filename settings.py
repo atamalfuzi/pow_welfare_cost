@@ -19,14 +19,14 @@ CK_BTC_F = [0.168591758, 0.30049057, 0.213389126, 0.162366352, 0.08878155, 0.041
 CK_DELTA = 0.999999420487088
 
 
-def histogram(coin, year, source, floor=1e-6):
-    """Bin means and counts from results/hist_*.csv. Bins under `floor` coins are merged."""
-    rows = []
+def histogram_rows(coin, year, source):
     with (ROOT / "results" / f"hist_{coin}_{year}.csv").open() as f:
-        for r in csv.DictReader(f):
-            if r["source"] == source:
-                rows.append((float(r["upper"]), int(r["count"]), float(r["sum"])))
-    rows.sort()
+        return [r for r in csv.DictReader(f) if r["source"] == source]
+
+
+def histogram(rows, floor=1e-6):
+    """Bin means and counts. Bins under `floor` coins are merged."""
+    rows = sorted((float(r["upper"]), int(r["count"]), float(r["sum"])) for r in rows)
     small = [r for r in rows if r[0] <= floor]
     rows = [r for r in rows if r[0] > floor]
     if small:
@@ -108,7 +108,7 @@ ETH_2025 = dict(
 
 def with_hist(c):
     """Return the block with its histogram loaded."""
-    return c if "x" in c else {**c, **histogram(*c["hist"])}
+    return c if "x" in c else {**c, **histogram(histogram_rows(*c["hist"]))}
 
 
 CALIBRATED = [BTC_2020, ETH_2020, BTC_2020_BLOCKCHAIN_COM, BTC_2020_AFTER_HALVING, BTC_2015, BTC_2015_BLOCKCHAIN_COM,

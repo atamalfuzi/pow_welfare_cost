@@ -8,7 +8,6 @@ Bitcoin's comes from an archived copy of its community file, which ends in May 2
 Ethereum's has no public archive; put a copy of a community eth.csv from before that change
 at data/eth_coinmetrics_2021.csv. Without it the Ethereum volume stays as recorded in settings.py.
 """
-import csv
 import json
 import urllib.request
 

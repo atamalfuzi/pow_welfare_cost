@@ -44,12 +44,11 @@ def same_year():
 
 def onchain(coin, source, year=2020):
     """Daily volume and count from the transfer histogram itself."""
-    with (ROOT / "results" / f"hist_{coin}_{year}.csv").open() as f:
-        rows = [r for r in csv.DictReader(f) if r["source"] == source]
+    rows = s.histogram_rows(coin, year, source)
     days = int(rows[0]["days"])
     return dict(volume=sum(float(r["sum"]) for r in rows) / days,
                 transfers=sum(int(r["count"]) for r in rows) / days,
-                **s.histogram(coin, year, source))
+                **s.histogram(rows))
 
 
 def without_largest(c, cap):

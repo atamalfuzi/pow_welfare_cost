@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from settings import ROOT
+from settings import ROOT, histogram_rows
 
 RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
 INK, MUTED, GREY, GRID = "#0b0b0b", "#52514e", "#a8a7a2", "#e6e5e1"
@@ -164,8 +164,7 @@ def histogram():
     fig.subplots_adjust(left=0.08, right=0.97, top=0.8, bottom=0.2)
     for key, source, colour, marker, label in ((("btc", 2020), "nochange", ORANGE, "o", "Bitcoin"),
                                                (("eth", 2020), "traces", BLUE, "s", "Ethereum")):
-        with (RESULTS / f"hist_{key[0]}_{key[1]}.csv").open() as f:
-            rows = [r for r in csv.DictReader(f) if r["source"] == source]
+        rows = histogram_rows(*key, source)
         hi = np.array([float(r["upper"]) for r in rows])
         count = np.array([int(r["count"]) for r in rows], float)
         total = np.array([float(r["sum"]) for r in rows])

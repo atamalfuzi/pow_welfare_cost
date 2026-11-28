@@ -137,8 +137,6 @@ def solve(c, b=1e-60, n_grid=100, e_top=1e5, low=0.02, check_ds=False):
         weighted_N=np.sum(N * x * f) / (x @ f),
         top_N=N.max(),
         N_max=S - 1,
-        x_top=x_bin.max(),
-        grid_x_top=ux[-1],
     )
     # A grid or delay limit that binds would make the result an artefact of the limit.
     out["n_binding"] = bool(N.max() >= S - 1)
